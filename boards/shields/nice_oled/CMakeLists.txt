@@ -78,6 +78,8 @@ if(CONFIG_ZMK_DISPLAY AND CONFIG_NICE_OLED_WIDGET_STATUS)
         zephyr_library_sources(widgets/layer.c)
       endif()
 
+      target_sources_ifdef(CONFIG_NICE_OLED_PERSISTENT_LAYER app PRIVATE persistent_layer.c)
+
       target_sources_ifdef(CONFIG_NICE_OLED_WIDGET_PROFILE_BIG app PRIVATE assets/profile_active.c)
       target_sources_ifdef(CONFIG_NICE_OLED_WIDGET_PROFILE_BIG app PRIVATE assets/profile.c)
       zephyr_library_sources(widgets/profile.c)

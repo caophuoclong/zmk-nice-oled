@@ -487,6 +487,20 @@ config NICE_OLED_WIDGET_LAYER
     bool "Enable layer widget"
     default y
 # }}}
+### NICE OLED PERSISTENT LAYER {{{
+# Persists whether a given toggle layer (e.g. a Windows/macOS mode layer) is
+# active across a full power cycle, by saving its on/off state to flash.
+# Central role only, since layer state itself only exists on the central.
+config NICE_OLED_PERSISTENT_LAYER
+    bool "Persist a toggled layer's on/off state across power cycles"
+    default n
+    select SETTINGS
+
+config NICE_OLED_PERSISTENT_LAYER_ID
+    int "Layer id to persist"
+    default 4
+    depends on NICE_OLED_PERSISTENT_LAYER
+# }}}
 ### NICE OLED WIDGET PROFILE {{{
 config NICE_OLED_WIDGET_PROFILE_BIG
     bool "Enable show widget profile bigger"
