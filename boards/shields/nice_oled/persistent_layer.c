@@ -34,7 +34,7 @@ static int persistent_layer_settings_set(const char *name, size_t len, settings_
         }
 
         if (persisted_state) {
-            zmk_keymap_layer_activate(PERSIST_LAYER_ID, false);
+            zmk_keymap_layer_activate(PERSIST_LAYER_ID);
         }
 
         return 0;
