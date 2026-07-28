@@ -20,8 +20,8 @@
 // Mirrors ZMK's private enum rgb_underglow_effect ordering. Anything past
 // SWRL only exists on forks that add extra effects; an out of range index
 // falls back to the first name rather than reading past the array.
-static const char *const effect_names[] = {"SOLID", "BRTH", "SPEC",  "SWRL", "CHSE",
-                                           "TWNK",  "FIRE", "GRAD", "NAME"};
+static const char *const effect_names[] = {"SOLID", "BRTH", "SPEC", "SWRL", "CHSE",
+                                           "TWNK",  "FIRE", "GRAD", "NAME", "LOCT"};
 
 #if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_RGB_STATUS_FONT_16)
 #define RGB_STATUS_FONT &pixel_operator_mono_16
