@@ -121,6 +121,20 @@ config NICE_OLED_WIDGET_RGB_STATUS_POLL_MS
     int "How often to re-read the underglow state, in milliseconds"
     default 500
 
+choice NICE_OLED_WIDGET_RGB_STATUS_FONT
+    prompt "RGB status font size"
+    default NICE_OLED_WIDGET_RGB_STATUS_FONT_12
+
+    config NICE_OLED_WIDGET_RGB_STATUS_FONT_8
+        bool "8px"
+
+    config NICE_OLED_WIDGET_RGB_STATUS_FONT_12
+        bool "12px"
+
+    config NICE_OLED_WIDGET_RGB_STATUS_FONT_16
+        bool "16px (same as the layer label)"
+endchoice
+
 config NICE_OLED_WIDGET_RGB_STATUS_CUSTOM_X
     int "RGB status X position"
     default 0
@@ -134,6 +148,42 @@ config NICE_OLED_WIDGET_RGB_STATUS_LINE_HEIGHT
     default 10
 
 endif # NICE_OLED_WIDGET_RGB_STATUS
+##}}}
+### NAME TAG {{{
+# A fixed label (owner name, keyboard name, ...) drawn on the peripheral.
+config NICE_OLED_WIDGET_NAME_TAG
+    bool "Show a fixed name/label on the peripheral screen"
+    default n
+
+if NICE_OLED_WIDGET_NAME_TAG
+
+config NICE_OLED_WIDGET_NAME_TAG_TEXT
+    string "Text to show"
+    default "ZMK"
+
+config NICE_OLED_WIDGET_NAME_TAG_CUSTOM_X
+    int "Name tag X position"
+    default 0
+
+config NICE_OLED_WIDGET_NAME_TAG_CUSTOM_Y
+    int "Name tag Y position"
+    default 124
+
+choice NICE_OLED_WIDGET_NAME_TAG_FONT
+    prompt "Name tag font size"
+    default NICE_OLED_WIDGET_NAME_TAG_FONT_12
+
+    config NICE_OLED_WIDGET_NAME_TAG_FONT_8
+        bool "8px"
+
+    config NICE_OLED_WIDGET_NAME_TAG_FONT_12
+        bool "12px"
+
+    config NICE_OLED_WIDGET_NAME_TAG_FONT_16
+        bool "16px (same as the layer label)"
+endchoice
+
+endif # NICE_OLED_WIDGET_NAME_TAG
 ##}}}
 ### SMART_BATTERY {{{
 config NICE_OLED_WIDGET_ANIMATION_PERIPHERAL_SMART_BATTERY

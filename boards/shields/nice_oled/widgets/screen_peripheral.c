@@ -22,6 +22,10 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #include "rgb_status.h"
 #endif
 
+#if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_NAME_TAG)
+#include "name_tag.h"
+#endif
+
 static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&widgets);
 
 /**
@@ -57,6 +61,10 @@ static void draw_canvas(lv_obj_t *widget, lv_color_t cbuf[], const struct status
 
 #if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_RGB_STATUS)
     draw_rgb_status(canvas, state);
+#endif
+
+#if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_NAME_TAG)
+    draw_name_tag(canvas);
 #endif
 
     // Rotate for horizontal display

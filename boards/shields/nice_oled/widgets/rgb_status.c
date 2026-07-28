@@ -20,6 +20,14 @@
 // Mirrors ZMK's private enum rgb_underglow_effect ordering.
 static const char *const effect_names[] = {"SOLID", "BRTH", "SPEC", "SWRL"};
 
+#if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_RGB_STATUS_FONT_16)
+#define RGB_STATUS_FONT &pixel_operator_mono_16
+#elif IS_ENABLED(CONFIG_NICE_OLED_WIDGET_RGB_STATUS_FONT_8)
+#define RGB_STATUS_FONT &pixel_operator_mono_8
+#else
+#define RGB_STATUS_FONT &pixel_operator_mono_12
+#endif
+
 bool rgb_status_refresh(struct status_state *state) {
     bool on = false;
     zmk_rgb_underglow_get_state(&on);
@@ -47,7 +55,7 @@ bool rgb_status_refresh(struct status_state *state) {
 
 void draw_rgb_status(lv_obj_t *canvas, const struct status_state *state) {
     lv_draw_label_dsc_t label_dsc;
-    init_label_dsc(&label_dsc, LVGL_FOREGROUND, &pixel_operator_mono_8, LV_TEXT_ALIGN_LEFT);
+    init_label_dsc(&label_dsc, LVGL_FOREGROUND, RGB_STATUS_FONT, LV_TEXT_ALIGN_LEFT);
 
     const lv_coord_t x = CONFIG_NICE_OLED_WIDGET_RGB_STATUS_CUSTOM_X;
     const lv_coord_t y = CONFIG_NICE_OLED_WIDGET_RGB_STATUS_CUSTOM_Y;
