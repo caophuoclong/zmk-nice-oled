@@ -98,6 +98,14 @@ config NICE_OLED_SHOW_SLEEP_ART_ON_SLEEP
 
 ## ANIMATION ON CENTRAL AND PERIPHERAL END }}}
 ### WIDGET ON PERIPHERAL START {{{
+### NO ART {{{
+# The peripheral art/animations are 69x68, which does not fit a short panel
+# such as a 128x32 OLED - the image ends up covering the drawn widgets. This
+# skips it so the canvas content (link status, battery, underglow) is visible.
+config NICE_OLED_WIDGET_PERIPHERAL_NO_ART
+    bool "Skip the peripheral art/animation entirely"
+    default n
+##}}}
 ### RGB STATUS {{{
 # Shows the underglow hue/saturation/brightness/effect on the peripheral
 # screen. The peripheral keeps its own copy of the underglow state in sync
