@@ -18,6 +18,10 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #include "output.h"
 #include "screen_peripheral.h"
 
+#if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_RGB_STATUS)
+#include "rgb_status.h"
+#endif
+
 static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&widgets);
 
 /**
@@ -51,9 +55,30 @@ static void draw_canvas(lv_obj_t *widget, lv_color_t cbuf[], const struct status
     draw_output_status(canvas, state);
     draw_battery_status(canvas, state);
 
+#if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_RGB_STATUS)
+    draw_rgb_status(canvas, state);
+#endif
+
     // Rotate for horizontal display
     rotate_canvas(canvas, cbuf);
 }
+
+/**
+ * RGB underglow status
+ *
+ * ZMK raises no event when the underglow changes, so this polls instead. The
+ * timer runs in the LVGL thread, which is where canvas drawing has to happen.
+ **/
+
+#if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_RGB_STATUS)
+static void rgb_status_timer_cb(lv_timer_t *timer) {
+    struct zmk_widget_screen *widget = timer->user_data;
+
+    if (rgb_status_refresh(&widget->state)) {
+        draw_canvas(widget->obj, widget->cbuf, &widget->state);
+    }
+}
+#endif
 
 /**
  * Battery status
@@ -153,6 +178,11 @@ int zmk_widget_screen_init(struct zmk_widget_screen *widget, lv_obj_t *parent) {
 #endif
     widget_battery_status_init();
     widget_peripheral_status_init();
+
+#if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_RGB_STATUS)
+    rgb_status_refresh(&widget->state);
+    lv_timer_create(rgb_status_timer_cb, CONFIG_NICE_OLED_WIDGET_RGB_STATUS_POLL_MS, widget);
+#endif
 
 #if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_ANIMATION_PERIPHERAL_WPM)
     zmk_widget_luna_init(&luna_widget, canvas);

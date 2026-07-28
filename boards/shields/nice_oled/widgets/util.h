@@ -59,6 +59,13 @@ struct status_state {
 
 #else
     bool connected;
+#if IS_ENABLED(CONFIG_NICE_OLED_WIDGET_RGB_STATUS)
+    bool rgb_on;
+    uint16_t rgb_hue;
+    uint8_t rgb_sat;
+    uint8_t rgb_brt;
+    uint8_t rgb_effect;
+#endif
 #endif
 };
 
